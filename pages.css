@@ -1,0 +1,30 @@
+/* Shared by the plain pages of the Plum website (privacy, support). Colours follow
+   web/styles/tokens.css: warm neutrals with the slate accent. */
+:root {
+  --bg: #faf9f5;
+  --text: #23272c;
+  --muted: #5f6770;
+  --line: #e4e1d8;
+  --accent: #434e59;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1d2024; --text: #ecebe6; --muted: #a3a9b0; --line: #33383e; --accent: #b9c4cf; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+header a { color: var(--muted); text-decoration: none; font-weight: 600; letter-spacing: 0.01em; }
+h1 { font: 600 34px/1.2 ui-serif, "New York", Georgia, serif; margin: 28px 0 6px; }
+h2 { font-size: 19px; margin: 36px 0 6px; }
+p, li { margin: 0 0 12px; }
+ul { padding-left: 22px; }
+a { color: var(--accent); }
+.date { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+.lead { font-size: 19px; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer a { color: var(--muted); margin-right: 16px; }
