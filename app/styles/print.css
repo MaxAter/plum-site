@@ -1,0 +1,33 @@
+/* Printing shows only the print sheet that actions.js fills in: title, then the text
+   (or the chord sheet), in black on white whatever the app's theme. */
+
+html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+body > *:not(#print-sheet) { display: none !important; }
+
+#print-sheet {
+  display: block !important;
+  color: #000;
+  font-family: ui-serif, "New York", Georgia, serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+#print-sheet h1 { margin: 0 0 4pt; font-size: 20pt; font-weight: 700; letter-spacing: -0.01em; }
+#print-sheet .print-meta { margin: 0 0 6pt; color: #555; font-family: -apple-system, system-ui, sans-serif; font-size: 9pt; }
+#print-sheet .print-lyric, #print-sheet .chord-sheet { margin-top: 14pt; line-height: 1.5; white-space: pre-wrap; }
+#print-sheet .print-lyric > div { break-inside: avoid; }
+/* A script prints from the same element rules as the editor (app.css), in plain black. */
+/* On paper a script is single spaced: six lines to the inch at 12 point. */
+#print-sheet .print-lyric.is-script { --row: 1em; margin-left: 0; line-height: 1; white-space: pre-wrap; }
+#print-sheet .print-lyric.is-script > div[data-el="summary"] { color: #555; }
+#print-sheet .print-lyric.is-script > div[data-el="note"] { background: #eee; }
+#print-sheet .print-lyric.is-script > div[data-el="scene"],
+#print-sheet .print-lyric.is-script > div[data-el="character"] { break-after: avoid; }
+/* Prose paragraphs may run across pages; lines of verse may not. */
+#print-sheet .print-lyric.is-prose > div { margin-bottom: 0.7em; break-inside: auto; orphans: 2; widows: 2; }
+#print-sheet .cs-line { break-inside: avoid; }
+#print-sheet .cs-chord { color: #000; }
+#print-sheet .cs-section { color: #444; }
+
+@page { margin: 0.8in; }
+#print-sheet .print-lyric > div[data-el="sec"] { color: #444; break-after: avoid; }
+#print-sheet .print-lyric.is-prose > div[data-el="sec"] { color: #000; }
